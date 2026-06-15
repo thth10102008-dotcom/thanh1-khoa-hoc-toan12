@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lộ Trình Học Toán 12 Toàn Diện - Full 6 Chương</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar điều hướng */
+        .sidebar {
+            width: 320px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            line-height: 1.4;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        /* Khu vực hiển thị chính */
+        .main-content {
+            margin-left: 320px;
+            padding: 40px;
+            width: calc(100% - 320px);
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        /* Định dạng khối Chương & Bài học */
+        .chapter-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            scroll-margin-top: 20px;
+        }
+
+        .chapter-title {
+            color: #e74c3c;
+            font-size: 1.35rem;
+            border-left: 5px solid #e74c3c;
+            padding-left: 15px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .lesson-block {
+            margin-bottom: 30px;
+            background: #fdfefe;
+            border: 1px solid #eef2f3;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .lesson-title {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            background: #eef2f3;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        /* Danh sách tiết học và nút */
+        .session-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #fff;
+            border-bottom: 1px dashed #eee;
+            margin-bottom: 6px;
+            transition: background 0.2s;
+        }
+
+        .session-item:hover {
+            background: #f4f6f7;
+        }
+
+        .session-name {
+            font-size: 0.95rem;
+            color: #444;
+            flex: 1;
+            padding-right: 20px;
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            min-width: 85px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .btn-youtube { background-color: #ff0000; }
+        .btn-docs { background-color: #27ae60; }
+        .btn-btvn { background-color: #f39c12; }
+        .btn-sol { background-color: #8e44ad; }
+        .btn-empty { background-color: #e0e0e0; color: #aaa; pointer-events: none; font-weight: normal; }
+
+        @media (max-width: 1024px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { width: 100%; margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Lộ Trình Toán 12</h2>
+        <ul>
+            <li><a href="#chuong1"><b>Chương I:</b> Ứng Dụng Đạo Hàm Khảo Sát Hàm Số</a></li>
+            <li><a href="#chuong2"><b>Chương II:</b> Vectơ & Hệ Tọa Độ Không Gian</a></li>
+            <li><a href="#chuong3"><b>Chương III:</b> Mẫu Số Liệu Ghép Nhóm</a></li>
+            <li><a href="#chuong4"><b>Chương IV:</b> Nguyên Hàm Và Tích Phân</a></li>
+            <li><a href="#chuong5"><b>Chương V:</b> Phương Trình Hình Học Oxyz</a></li>
+            <li><a href="#chuong6"><b>Chương VI:</b> Xác Suất Có Điều Kiện</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>HỆ THỐNG KHÓA HỌC TOÁN 12 TOÀN DIỆN</h1>
+            <p>Đầy đủ video bài giảng, file tài liệu, bài tập về nhà và lời giải chi tiết</p>
+        </div>
+
+        <div class="chapter-section" id="chuong1">
+            <h2 class="chapter-title">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1] TÍNH ĐƠN ĐIỆU CỦA HÀM SỐ</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Tìm khoảng Đồng biến Nghịch biến</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=tYQ-jRLEBJg" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1AE1WTLNeiVkCWOo50A2uvl3_NCxqJwG3/view" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/13F4ghQW96LB-N6A1CWBiSeyQMT5-tdqd/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4002&playvideo=iv6qRc1qmQs" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">LUYỆN TẬP TRẮC NGHIỆM ĐÚNG SAI (PHẦN 1)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=IWXJ2st9DSU" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1zRQgCWIhTHy86aHj-f0U8Lz7J-s7vKs5/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">LUYỆN TẬP TRẮC NGHIỆM ĐÚNG SAI (PHẦN 2)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=DHncfLjYYCQ" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1KqtiSdFbXfC23K9AUGBoeB1k6Ip9NJIW/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Biện luận tham số m (Buổi 1)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=tqJt4Mkt4p0" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1vQl7qQtSxFLS-n9apg9qyVx0tgYDnZj2/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/13ImQfbfdYIJQ75hkNCUYGioc4RIqRBzO/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4007&playvideo=crTd7hEDAho" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">Biện luận tính đơn điệu theo tham số m (Buổi 2)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=Ua7ncuPgSvQ" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1vi2-Aee9bjNkmjwkpiMieS6-1nMnMnW7/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1vr0qMtZ7dGMZQjWqaxVwyHLOPtPw_6Mc/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4008&playvideo=MAxUbO9nUx8" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">LUYỆN TẬP BIỆN LUẬN TÍNH ĐƠN ĐIỆU HÀM SỐ</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=SQbxJIa0JIM" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.open?id=16fpvdChKomhW8zeAgKSIICRTf4eWSat&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 3] LUYỆN TẬP TÍNH ĐƠN ĐIỆU</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=BNOPJ4JaanM" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/13HrdbIllh4Pr_Rqhu8lSGSwj28lQ8dXb/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 2] CỰC TRỊ HÀM SỐ</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Xác định cực trị (Cực đại cực tiểu)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=SMPfLiCQVms" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1AGNYA9e9qcL2yx_KT6Y7Ydl6Oprtrhh8/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1djECwdeyRVm9WVgaxPYVzOlLow8gTzuJ/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4016&playvideo=h3aS8OvFoMM" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] KHẢO SÁT HÀM SỐ MŨ LOGARIT LƯỢNG GIÁC</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=bl3RANzmon0" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.open?id=1VqqpZuMFrXIDpQJBzXiTetnmuMEHtbyo&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">LUYỆN TẬP DẠNG BÀI "ĐÚNG SAI - TRẢ LỜI NGẮN"</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=mtrqZ5vqF-M" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1sp2zcG9upTRBbem2jAcVUlb6tFzTVexV/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1qDIHBdlowPgtyaS-HUQH8wmU-qIYd48F/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5495&playvideo=pYgQlXtac3c" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 3] Tìm m để hàm số đạt cực đại cực tiểu tại 1 điểm</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=o0SJjHHjbwA" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1BcQfuEa2WfXAZz8ZjMO3bgTI45L2lAz4/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1DlCaKubMERW7bZN4jeOrGfIVzrjnz8PS/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4018&playvideo=eLgIAb1tHBc" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 4] Cực trị hàm số bậc 3</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=FxWnFtm70XI" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1BfeLFB5iXQ4M1wniMs_sgUu9dD6emnAy/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 5] Cực trị hàm số bậc 2 trên bậc 1</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=HeB0omTqn-E" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1dATVyxpOn9JAsUjRlZNm9pnlAiYnM19G/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 3] GTLN - GTNN CỦA HÀM SỐ</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Tìm GTLN GTNN của hàm số trên đoạn</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=3yI4qHpDBis" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1CKcVgniZ8cE-iq6Vky7wClZh2yP0gqf4/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Tìm GTLN GTNN trên khoảng (đặt ẩn phụ)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=pen92Ycybns" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1CL9fwgcwruMSQ6JommIgV97frurO2LvV/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 3] Tìm m để hàm số đạt GTLN GTNN</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=yWlQYu8MN5c" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1E2mi7UnCT0F6NhkVxvuVpFRQ1HkWz4IH/view" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/13XCV6ZkB_vWESaQdyZ28Rbd_-X_gZBLa/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4039&playvideo=eyhv1P05T28" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 4] ỨNG DỤNG THỰC TẾ ĐẠO HÀM</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Bài toán thực tế Đồng biến Nghịch biến</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=1zBeAvPQQnM" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.open?id=13tFSMI7K49Hvre7dwgll4obd-b3rYRB5&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1wLHg0TiL4qDEs6sfgtgArMGxCHjoc8wD/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5458&playvideo=apFNRLE9X3k" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Ứng dụng đạo hàm tìm GTLN GTNN - Thực tiễn</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=MF9bkVrNQ9s" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.open?id=19RIqwCTISQ88_ErpK1iA-UHa8AsUzlOX&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.open?id=19h_xaCydAQpLBjf7oFnkub-0K8phGnNy&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4033&playvideo=ez6A-XiGGDI" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 5] Các bài toán tối ưu hóa lợi nhuận</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=RnTXpA_CgzY" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.open?id=1TXPS6uT9rTjkGqgC3ixPJN8ozPewWsSh&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 5 & 6] TIỆM CẬN VÀ ĐỒ THỊ HÀM SỐ</div>
+                <div class="session-item">
+                    <span class="session-name">[TIỆM CẬN TIẾT 1] Tiệm cận đứng và tiệm cận ngang</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=kQD0SEENI7M" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/13sSbYyXNBjhdNE9qKzAd0Lm3b3flniaz/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/13ofEoEfaJ4JXM8C46MtnuqOgBwLcmprL/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4046&playvideo=XjiQmm5-zzE" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[ĐỒ THỊ TIẾT 1] Khảo sát và vẽ đồ thị hàm số bậc 3</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=eyq9AdydeTY" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1XjwIkdkyovH723AwqK-KeOPlns2EBc1h/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1h9S1ANYvSuiGdY37mYuaZsNNgajS7B18/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4054&playvideo=nFXyWrXkn7c" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter-section" id="chuong2">
+            <h2 class="chapter-title">CHƯƠNG II: VECTƠ VÀ HỆ TOẠ ĐỘ TRONG KHÔNG GIAN</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1 & 2] PHÉP TOÁN VECTƠ VÀ TÍCH VÔ HƯỚNG</div>
+                <div class="session-item">
+                    <span class="session-name">Khái niệm và các quy tắc vectơ cơ bản trong không gian</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=JSCSafUlZoQ" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1AsShUYcqkn9WdSbL8sCfT6w9rlpiBJdc/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">Góc giữa hai vectơ và tích vô hướng trong không gian</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=WfSajPMmBJ4" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/10gNcpLiZUXzzkvllv4AvlkIrehxAycOW/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1ysx4va0Bt4jflkXN1SK0klDMGJ6gjF6t/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4114&playvideo=yQFw5AdW3Tw" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 3 & 4] HỆ TỌA ĐỘ OXYZ VÀ ỨNG DỤNG THỰC TẾ</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Tọa độ điểm và các biểu thức tọa độ vectơ</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=J-ECyBdgITw" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1109DJF1G31lRIc96Fbvmo2Tgtb5WelE8/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Bài toán thực tế gắn trục tọa độ Oxyz vào vật thể</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=WZpIFwocNLA" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1X88AbhcewPwyHWeZubPdv0vfquZqGB1a/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <span class="btn btn-empty">Không có</span>
+                        <span class="btn btn-empty">Không có</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter-section" id="chuong3">
+            <h2 class="chapter-title">CHƯƠNG III: MẪU SỐ LIỆU GHÉP NHÓM VÀ THỐNG KÊ</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1, 2 & 3] ĐO ĐẶC TRƯNG XU THẾ TRUNG TÂM VÀ ĐỘ PHÂN TÁN</div>
+                <div class="session-item">
+                    <span class="session-name">Khoảng tứ phân vị và khoảng biến thiên của số liệu ghép nhóm</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=ppuu9vJ_IJU" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/17W_jVKeAdPucysT9mVXNSeJr0afhQnGh/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1LGfrAImsi5F-9_OEl-PMMzAuIKWRg06C/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://drive.google.com/file/d/1OGzyjT02oMmdl6tI-ybzXbQPqsfx1eCs/view?usp=drive_link" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">Phương sai và Độ lệch chuẩn của mẫu số liệu ghép nhóm</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=nK_jAeDffog" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1449NxJnBfqf9yt6Rm6LOOlisUSpnmdUO/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1LSqYCn7P7MfBG0fgsTo1LAwHonVRcb_c/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://drive.google.com/file/d/1OKWH3smtuEC8oLupCMUd14XxKf4u40lH/view?usp=drive_link" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">Bài toán thống kê ứng dụng trong thực tế đời sống</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=hcOkIChvO4s" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1jD_NV1fbueEMmSoxcHsdBbZGLEEoQXF5/view?usp=drive_link" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1jYCgSJoVy5yzZIziT9647tb1UcrZk1g2/view?usp=drive_link" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://drive.google.com/file/d/1jdzTrzcFM9_z2f8EHN0H3yygQ9THQXxB/view?usp=drive_link" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter-section" id="chuong4">
+            <h2 class="chapter-title">CHƯƠNG IV: NGUYÊN HÀM VÀ TÍCH PHÂN</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1] NGUYÊN HÀM</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Định nghĩa và bảng nguyên hàm cơ bản</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=cX5gxR4ZtP0" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1mYPmRW9FHZPufHmpIgXYiCuJ2d3fXxym&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1mz9DZfBeKaW-nHpEverQ56-mAjqIt3Xh&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4144&playvideo=VJfhvlS1LCY" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Phương pháp tính nguyên hàm của hàm số hợp</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=WK55J-9meag" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1HuBJu-DwuQh4mPHoPQP1ptCpYjRh4vKN/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1NVs3z2YByYuyuLPdtRajE1TgBXZyTIq6&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4147&playvideo=oxKt8tHvOqU" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 4] Nguyên hàm lượng giác</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=Co_wGow1WrQ" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1mqDvh_Bq3in0sDqzs2GzHjv_xr1rw399/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1mvIgh9L_wj3YyOiVjKYxttZaR4UW5Kp-/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4153&playvideo=I637PmDCqd0" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 2] TÍCH PHÂN VÀ ỨNG DỤNG</div>
+                <div class="session-item">
+                    <span class="session-name">Định nghĩa và tính chất của tích phân</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=iQ0KQpgGiwg" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1ARNlqBzY3vg-zyFMvSIJfyzgGS6Ayh9K&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1n5unUiU6TsCrTZ6hOblmTtNS2VFso0m2/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4159&playvideo=Q90IsKKeECc" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[ỨNG DỤNG TIẾT 3] Tính diện tích hình phẳng (Không hình vẽ)</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=zuJYiGEwUpg" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1C8ykkv31RL3bbPH5m3ni-Otwo2UEN1st&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1zTx8BKBelwag44-4WGPNXnH4agU6TpE3&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4171&playvideo=hYByS5BBZjE" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[ỨNG DỤNG TIẾT 6] Tính thể tích khối tròn xoay</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=KP1M2mOfH2w" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1zPnvpUWRaZD-aEmtpmwZsSmlPCuvmmo9&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1zcSJoZelkIkPzdWTGlv2Ow8lm2weMZKA&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4656&playvideo=rsqS2Dig8Bo" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter-section" id="chuong5">
+            <h2 class="chapter-title">CHƯƠNG V: PHƯƠNG TRÌNH MẶT PHẲNG, ĐƯỜNG THẲNG, MẶT CẦU TRONG KHÔNG GIAN</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1] PHƯƠNG TRÌNH MẶT PHẲNG</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Xác định các yếu tố tính góc & Vị trí tương đối</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=Yo0VX15hQeM" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1gTrhOcQp22UDAIas2wYo8RRX8-y2ViEV&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1hFRAAgywlzduHF2NE9uK11wWDaIZRSgz&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4246&playvideo=2ljg4ZYA4Ow" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Lập phương trình khi biết Pháp tuyến và Điểm đi qua</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=CQx6oRmFRcY" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1Z5eT_opxMMBlPXtEvs6ZUb6N_G8FmIdL&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1hW1IznO0_lSFwkpCXsBeLOkJon0qmw1o&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4249&playvideo=kMfR0j9HOaQ" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 3] Lập phương trình có yếu tố khoảng cách</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=CdIon7xKyXY" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1hBsqW4GzEokMdhsPDG2dqD3r-bPXta89&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1hRwpJ6DQGK-K8oMgMvwPN-edx7h-Y21a&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4252&playvideo=MwKqph3pGBY" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 2 & 4] PHƯƠNG TRÌNH ĐƯỜNG THẲNG VÀ CÁC BÀI TOÁN TỌA ĐỘ ĐIỂM</div>
+                <div class="session-item">
+                    <span class="session-name">[ĐƯỜNG THẲNG TIẾT 1] Vị trí tương đối, tính góc và khoảng cách</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=pRXSaO-v9pk" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=152JG_6vELEJw4JFQjtMmeOnApwpu-cvb&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=1SSAL2gQMwd-7PTtXx88FgGBXvi4Puwz8&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4255&playvideo=KCAgwldjv60" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[ĐIỂM TIẾT 1] Bài toán tìm hình chiếu và điểm đối xứng</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=AGP50wqLoUM" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1V95ltEH3vsycXDs5eXZt2lXXgDhhnxlJ&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/16Q_4ft4xmr7IxuUTF6lFyIJEoFm3cTy-/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=4270&playvideo=5lK6HXRzicw" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter-section" id="chuong6">
+            <h2 class="chapter-title">CHƯƠNG VI: XÁC SUẤT CÓ ĐIỀU KIỆN</h2>
+            
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 1] XÁC SUẤT CÓ ĐIỀU KIỆN</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Công thức định nghĩa xác suất có điều kiện cơ bản</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=PKEg27t6zbA" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/open?id=1vGCy5cDJzL--iWJ0x_Dx_M7gZBGJJDQG&usp=drive_fs" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/open?id=14a6JDeQBl26t1ojn68S_piQ0U1cRNBGA&usp=drive_fs" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5080&playvideo=31KY9EaA9mc" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Tính xác suất khi biết trước xác suất thành phần</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=v2M_cfo4_1U" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1Vc_9ju4dC3M_4UYMAWNsHARM6Rro_Gxx/view" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/101Bxiq1PLu_ZGe71MUjPoYK5rdQhfLTZ/view" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5083&playvideo=G6hUTe-vtJ4" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 3] Xác suất có điều kiện tính theo công thức cổ điển</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=Kr7uKw7UQbs" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1cAmtPLH_zkspoXT3Azam2Zii7tR0c5Y9/view" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1YF-VA9PGjBBRzR9uhL5tlF6jAVIwosRV/view" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5089&playvideo=q3Tdvtt4L3Q" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-block">
+                <div class="lesson-title">[BÀI 2] CÔNG THỨC XÁC SUẤT TOÀN PHẦN VÀ CÔNG THỨC BAYES</div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 1] Áp dụng công thức xác suất toàn phần</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=dRwUln7nSQQ" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1q6Alu3ennFs2-3HiEsNsY-_qTP4C7gdK/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/1vqAVbN8ZA0_-N5Q3q4UnbTELf3NhYaoI/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5098&playvideo=REo1vyO5nUc" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <span class="session-name">[TIẾT 2] Áp dụng công thức Bayes đảo ngược xác suất</span>
+                    <div class="btn-group">
+                        <a href="https://www.youtube.com/watch?v=uzXN20Zp_jY" target="_blank" class="btn btn-youtube">Video</a>
+                        <a href="https://drive.google.com/file/d/1bpSvFtc5y03fi5EOIPUVrFM-luGrlD40/view?usp=sharing" target="_blank" class="btn btn-docs">Tài Liệu</a>
+                        <a href="https://drive.google.com/file/d/12-lJWkNLiWxS_DdJa1p1LJMDMb-qrvh_/view?usp=sharing" target="_blank" class="btn btn-btvn">BTVN</a>
+                        <a href="https://thaychi.net/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc/khoa-chuyen-de-lop-12-2008-ket-noi-tri-thuc.html?bg=5101&playvideo=OS9JAJDlKgc" target="_blank" class="btn btn-sol">Lời Giải</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
